@@ -1,0 +1,13 @@
+export const EXCEL_COLUMNS = {
+
+  WEEK: "SEMANA",
+
+  STORE: "TIENDA",
+
+  CATEGORY: "CATEGORÍA",
+
+  SURTIDO: "SURTIDO",
+
+  DELIVERY: "ENTREGA",
+
+} as const;
