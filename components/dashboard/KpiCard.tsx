@@ -1,95 +1,233 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+
+import type { ReactNode } from "react";
+
+
 
 interface KpiCardProps {
+
   title: string;
+
   value: string;
-  subtitle?: string;
-  icon?: ReactNode;
-  color?: string;
+
+  subtitle: string;
+
+  icon: ReactNode;
+
+  variant:
+    | "blue"
+    | "green"
+    | "orange"
+    | "purple";
+
 }
 
-export default function KpiCard({
-  title,
-  value,
-  subtitle,
-  icon,
-  color = "#2563EB",
-}: KpiCardProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.45,
-      }}
-      whileHover={{
-        y: -4,
-      }}
-      className="
-      group
-      relative
-      overflow-hidden
-      rounded-3xl
-      border
-      border-zinc-800
-      bg-zinc-900/70
-      backdrop-blur-xl
-      p-6
-      shadow-xl
-      transition-all
-      duration-300
-      hover:border-zinc-700
-      hover:shadow-2xl
-    "
-    >
-      <div
-        className="absolute left-0 top-0 h-1 w-full"
-        style={{
-          background: color,
-        }}
-      />
 
-      <div className="flex items-start justify-between">
+
+
+const variants = {
+
+  blue: {
+    icon:
+      "bg-blue-500/10 text-blue-400",
+    border:
+      "border-blue-500/20",
+  },
+
+
+  green: {
+    icon:
+      "bg-emerald-500/10 text-emerald-400",
+    border:
+      "border-emerald-500/20",
+  },
+
+
+  orange: {
+    icon:
+      "bg-orange-500/10 text-orange-400",
+    border:
+      "border-orange-500/20",
+  },
+
+
+  purple: {
+    icon:
+      "bg-purple-500/10 text-purple-400",
+    border:
+      "border-purple-500/20",
+  },
+
+};
+
+
+
+
+
+
+export default function KpiCard({
+
+  title,
+
+  value,
+
+  subtitle,
+
+  icon,
+
+  variant,
+
+}: KpiCardProps) {
+
+
+
+  const style =
+    variants[variant];
+
+
+
+
+
+  return (
+
+
+
+    <div
+
+      className={`
+        rounded-2xl
+        border
+        ${style.border}
+        bg-zinc-900
+        p-4
+        shadow-lg
+        transition
+        hover:-translate-y-0.5
+      `}
+
+    >
+
+
+
+
+
+      <div
+        className="
+          flex
+          items-start
+          justify-between
+        "
+      >
+
+
+
+
         <div>
 
-          <p className="text-xs uppercase tracking-[0.25em] text-zinc-500">
+
+          <p
+            className="
+              text-xs
+              font-medium
+              uppercase
+              tracking-wide
+              text-zinc-500
+            "
+          >
+
             {title}
+
           </p>
 
-          <h2 className="mt-5 text-4xl font-bold text-white">
-            {value}
-          </h2>
 
-          {subtitle && (
-            <p className="mt-2 text-sm text-zinc-400">
-              {subtitle}
-            </p>
-          )}
+
+
+
+          <p
+            className="
+              mt-2
+              text-2xl
+              font-bold
+              tracking-tight
+              text-white
+            "
+          >
+
+            {value}
+
+          </p>
+
+
+
 
         </div>
 
-        {icon && (
-          <div
-            className="rounded-2xl p-3"
-            style={{
-              backgroundColor: `${color}20`,
-              color,
-            }}
-          >
-            {icon}
-          </div>
-        )}
+
+
+
+
+
+
+        <div
+
+          className={`
+            flex
+            h-9
+            w-9
+            items-center
+            justify-center
+            rounded-xl
+            ${style.icon}
+          `}
+
+        >
+
+          {icon}
+
+        </div>
+
+
+
+
+
       </div>
 
+
+
+
+
+
       <div
-        className="absolute bottom-0 right-0 h-24 w-24 rounded-full blur-3xl opacity-20"
-        style={{
-          background: color,
-        }}
-      />
-    </motion.div>
+        className="
+          mt-3
+          border-t
+          border-zinc-800
+          pt-3
+        "
+      >
+
+        <p
+          className="
+            text-xs
+            text-zinc-500
+          "
+        >
+
+          {subtitle}
+
+        </p>
+
+
+      </div>
+
+
+
+
+
+    </div>
+
+
   );
+
 }

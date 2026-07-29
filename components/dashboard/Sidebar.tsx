@@ -1,110 +1,322 @@
 "use client";
 
 import {
+  Upload,
   LayoutDashboard,
   BarChart3,
   Table2,
   Layers3,
-  Upload,
 } from "lucide-react";
 
+
+interface SidebarProps {
+  active?: string;
+  onChange?: (item: string) => void;
+}
+
+
+
 const menu = [
+
   {
+    name: "Dashboard",
     icon: LayoutDashboard,
-    title: "Dashboard",
-    active: true,
   },
+
   {
+    name: "Indicadores",
     icon: BarChart3,
-    title: "Indicadores",
   },
+
   {
+    name: "Tabla",
     icon: Table2,
-    title: "Tabla",
   },
+
   {
+    name: "Mezcla",
     icon: Layers3,
-    title: "Mezcla",
   },
+
 ];
 
-export default function Sidebar() {
+
+
+export default function Sidebar({
+
+  active = "Dashboard",
+
+  onChange,
+
+}: SidebarProps) {
+
+
   return (
-    <aside className="flex h-full w-72 flex-col border-r border-zinc-800 bg-zinc-950">
 
-      <div className="border-b border-zinc-800 p-6">
+    <aside
+      className="
+        fixed
+        left-0
+        top-0
+        z-40
+        flex
+        h-screen
+        w-[200px]
+        flex-col
+        border-r
+        border-zinc-800
+        bg-black
+      "
+    >
 
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg">
 
-          <Upload size={28} />
+      <div
+        className="
+          border-b
+          border-zinc-800
+          px-4
+          py-5
+        "
+      >
 
-        </div>
+        <h1
+          className="
+            text-lg
+            font-bold
+            tracking-tight
+            text-white
+          "
+        >
+          FILL RATE
+        </h1>
 
-        <h2 className="mt-5 text-xl font-bold text-white">
-          FillRate Vision
-        </h2>
 
-        <p className="mt-2 text-sm text-zinc-500">
-          Dashboard Ejecutivo
+        <p
+          className="
+            mt-1
+            text-[11px]
+            text-zinc-500
+          "
+        >
+          Dashboard Analytics
         </p>
+
 
       </div>
 
-      <nav className="flex-1 p-4">
 
-        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+
+
+      <div
+        className="
+          px-4
+          pt-4
+        "
+      >
+
+        <button
+          type="button"
+          className="
+            flex
+            h-9
+            w-9
+            items-center
+            justify-center
+            rounded-lg
+            bg-blue-600
+            text-white
+            transition
+            hover:bg-blue-500
+          "
+        >
+
+          <Upload size={16}/>
+
+        </button>
+
+
+      </div>
+
+
+
+
+
+      <div
+        className="
+          px-4
+          pt-6
+        "
+      >
+
+        <p
+          className="
+            text-[10px]
+            uppercase
+            tracking-widest
+            text-zinc-500
+          "
+        >
           Navegación
         </p>
 
-        <div className="space-y-2">
+      </div>
 
-          {menu.map((item) => {
-            const Icon = item.icon;
 
-            return (
-              <button
-                key={item.title}
-                className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left transition-all duration-200 ${
-                  item.active
-                    ? "bg-blue-600 text-white shadow-lg"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
-                }`}
-              >
-                <Icon size={20} />
 
-                <span className="font-medium">
-                  {item.title}
-                </span>
-              </button>
-            );
-          })}
 
-        </div>
+
+      <nav
+        className="
+          mt-2
+          flex
+          flex-col
+          gap-1
+          px-2
+        "
+      >
+
+
+        {menu.map((item)=>{
+
+
+          const Icon = item.icon;
+
+
+          const selected =
+            active === item.name;
+
+
+
+          return (
+
+
+            <button
+
+              key={item.name}
+
+              type="button"
+
+              onClick={() =>
+                onChange?.(item.name)
+              }
+
+              className={`
+                flex
+                items-center
+                gap-3
+                rounded-lg
+                px-3
+                py-2.5
+                text-xs
+                transition
+
+                ${
+                  selected
+                  ?
+                  "bg-blue-600 text-white"
+                  :
+                  "text-zinc-400 hover:bg-zinc-900 hover:text-white"
+                }
+              `}
+
+            >
+
+
+              <Icon size={16}/>
+
+
+              <span>
+                {item.name}
+              </span>
+
+
+            </button>
+
+
+          );
+
+
+        })}
+
 
       </nav>
 
-      <div className="border-t border-zinc-800 p-5">
 
-        <div className="rounded-2xl bg-zinc-900 p-4">
 
-          <p className="text-xs uppercase tracking-widest text-zinc-500">
+
+
+
+
+      <div
+        className="
+          mt-auto
+          border-t
+          border-zinc-800
+          p-3
+        "
+      >
+
+
+        <div
+          className="
+            rounded-xl
+            bg-zinc-900
+            p-3
+          "
+        >
+
+
+          <p
+            className="
+              text-[10px]
+              uppercase
+              tracking-wider
+              text-zinc-500
+            "
+          >
             Estado
           </p>
 
-          <div className="mt-3 flex items-center gap-2">
 
-            <div className="h-3 w-3 rounded-full bg-emerald-500" />
 
-            <span className="text-sm text-white">
-              Excel cargado
-            </span>
+
+          <div
+            className="
+              mt-2
+              flex
+              items-center
+              gap-2
+              text-xs
+              text-white
+            "
+          >
+
+            <span
+              className="
+                h-2
+                w-2
+                rounded-full
+                bg-emerald-400
+              "
+            />
+
+
+            Excel cargado
+
 
           </div>
 
+
         </div>
+
 
       </div>
 
+
+
+
     </aside>
+
   );
+
 }

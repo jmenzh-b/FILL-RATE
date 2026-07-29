@@ -1,9 +1,13 @@
 export interface DashboardFilters {
-  week: string | null;
-
-  store: string | null;
-
-  category: string | null;
-
   search: string;
+
+  pais: string;
+
+  departamento: string;
+
+  semana: string;
+
+  tienda: string;
+
+  categoria: string;
 }

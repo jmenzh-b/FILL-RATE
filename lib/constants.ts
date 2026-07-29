@@ -6,4 +6,8 @@ export const EXCEL_SHEETS = {
   DATOS_MEZCLA: [
     "DATO_MEZCLA",
   ],
+
+  MEZCLA: [
+    "MEZCLA",
+  ],
 };

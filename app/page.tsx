@@ -2,14 +2,17 @@
 
 import Dashboard from "@/components/dashboard/Dashboard";
 import UploadExcel from "@/components/upload/UploadExcel";
+
 import { useDashboardStore } from "@/store/dashboardStore";
 
 export default function Home() {
-  const summary = useDashboardStore((state) => state.summary);
+  const baseMaestra = useDashboardStore(
+    (state) => state.baseMaestra
+  );
 
-  if (!summary) {
+  if (baseMaestra.length === 0) {
     return <UploadExcel />;
   }
 
   return <Dashboard />;
-}
+} 

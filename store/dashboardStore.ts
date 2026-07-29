@@ -2,59 +2,78 @@ import { create } from "zustand";
 
 import type { BaseMaestraRow } from "@/types/BaseMaestraRow";
 import type { MixRow } from "@/types/MixRow";
+import type { MixConfigRow } from "@/types/MixConfigRow";
+
 import type { DashboardSummary } from "@/types/DashboardSummary";
 import type { DashboardFilters } from "@/types/DashboardFilters";
 
 interface DashboardState {
-  // Datos
   baseMaestra: BaseMaestraRow[];
-  datoMezcla: MixRow[];
+
+  datosMezcla: MixRow[];
+
+  mezclaConfig: MixConfigRow[];
+
   summary: DashboardSummary | null;
 
-  // Filtros
   filters: DashboardFilters;
 
-  // Setters de datos
-  setBaseMaestra: (rows: BaseMaestraRow[]) => void;
-  setDatoMezcla: (rows: MixRow[]) => void;
-  setSummary: (summary: DashboardSummary) => void;
+  setBaseMaestra: (
+    data: BaseMaestraRow[]
+  ) => void;
 
-  // Filtros
-  setWeek: (week: string | null) => void;
-  setStore: (store: string | null) => void;
-  setCategory: (category: string | null) => void;
-  setSearch: (search: string) => void;
+  setDatoMezcla: (
+    data: MixRow[]
+  ) => void;
 
-  resetFilters: () => void;
+  setMezclaConfig: (
+    data: MixConfigRow[]
+  ) => void;
 
-  clear: () => void;
+  setSummary: (
+    summary: DashboardSummary
+  ) => void;
+
+  setFilters: (
+    filters: Partial<DashboardFilters>
+  ) => void;
+
+  clearFilters: () => void;
 }
 
 const initialFilters: DashboardFilters = {
-  week: null,
-  store: null,
-  category: null,
+  pais: "",
+  departamento: "",
+  tienda: "",
+  categoria: "",
+  semana: "",
   search: "",
 };
 
 export const useDashboardStore = create<DashboardState>((set) => ({
-  // Datos
   baseMaestra: [],
-  datoMezcla: [],
+
+  datosMezcla: [],
+
+  mezclaConfig: [],
+
   summary: null,
 
-  // Filtros
   filters: initialFilters,
 
-  // Setters
-  setBaseMaestra: (rows) =>
+  setBaseMaestra: (data) =>
     set({
-      baseMaestra: rows,
+      baseMaestra: data,
     }),
 
-  setDatoMezcla: (rows) =>
+  setDatoMezcla: (data) =>
     set({
-      datoMezcla: rows,
+      datosMezcla: data,
+    }),
+
+  setMezclaConfig: (data) =>
+    set({
+      mezclaConfig: data,
     }),
 
   setSummary: (summary) =>
@@ -62,49 +81,18 @@ export const useDashboardStore = create<DashboardState>((set) => ({
       summary,
     }),
 
-  // Filtros
-  setWeek: (week) =>
+  setFilters: (filters) =>
     set((state) => ({
       filters: {
         ...state.filters,
-        week,
+        ...filters,
       },
     })),
 
-  setStore: (store) =>
-    set((state) => ({
-      filters: {
-        ...state.filters,
-        store,
-      },
-    })),
-
-  setCategory: (category) =>
-    set((state) => ({
-      filters: {
-        ...state.filters,
-        category,
-      },
-    })),
-
-  setSearch: (search) =>
-    set((state) => ({
-      filters: {
-        ...state.filters,
-        search,
-      },
-    })),
-
-  resetFilters: () =>
+  clearFilters: () =>
     set({
-      filters: initialFilters,
-    }),
-
-  clear: () =>
-    set({
-      baseMaestra: [],
-      datoMezcla: [],
-      summary: null,
-      filters: initialFilters,
+      filters: {
+        ...initialFilters,
+      },
     }),
 }));

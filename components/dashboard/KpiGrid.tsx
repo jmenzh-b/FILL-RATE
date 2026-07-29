@@ -2,50 +2,186 @@
 
 import KpiCard from "./KpiCard";
 
-import { useDashboardStore } from "@/store/dashboardStore";
-
 import {
-  formatDifference,
-  formatNumber,
-  formatPercent,
-} from "@/lib/formatters";
+  PackageCheck,
+  Truck,
+  TrendingDown,
+  Gauge,
+} from "lucide-react";
 
-export default function KpiGrid() {
-  const summary = useDashboardStore((state) => state.summary);
 
-  if (!summary) return null;
+interface KpiGridProps {
+
+  surtido?: number;
+
+  entregado?: number;
+
+  diferencia?: number;
+
+  cumplimiento?: number;
+
+}
+
+
+
+
+function formatNumber(
+  value?: number
+){
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-      <KpiCard
-        title="Surtido"
-        subtitle="Planificado"
-        value={formatNumber(summary.surtido)}
-        color="#2563EB"
-      />
-
-      <KpiCard
-        title="Entregado"
-        subtitle="Real"
-        value={formatNumber(summary.entregado)}
-        color="#16A34A"
-      />
-
-      <KpiCard
-        title="Diferencia"
-        subtitle="Variación"
-        value={formatDifference(summary.diferencia)}
-        color="#F59E0B"
-      />
-
-      <KpiCard
-        title="Cumplimiento"
-        subtitle="Fill Rate"
-        value={formatPercent(summary.cumplimiento)}
-        color="#9333EA"
-      />
-
-    </div>
+    value ?? 0
+  ).toLocaleString(
+    "es-SV"
   );
+
+}
+
+
+
+
+function formatPercent(
+  value?: number
+){
+
+  return `${Math.round(
+    value ?? 0
+  )}%`;
+
+}
+
+
+
+
+
+export default function KpiGrid({
+
+  surtido = 0,
+
+  entregado = 0,
+
+  diferencia = 0,
+
+  cumplimiento = 0,
+
+}:KpiGridProps){
+
+
+
+  return (
+
+    <section
+
+      className="
+        grid
+        grid-cols-1
+        gap-3
+        sm:grid-cols-2
+        xl:grid-cols-4
+      "
+
+    >
+
+
+
+      <KpiCard
+
+        title="Surtido"
+
+        value={
+          formatNumber(surtido)
+        }
+
+        subtitle="Planificado"
+
+        icon={
+          <PackageCheck size={18}/>
+        }
+
+        variant="blue"
+
+      />
+
+
+
+
+
+      <KpiCard
+
+        title="Entregado"
+
+        value={
+          formatNumber(entregado)
+        }
+
+        subtitle="Real"
+
+        icon={
+          <Truck size={18}/>
+        }
+
+        variant="green"
+
+      />
+
+
+
+
+
+
+      <KpiCard
+
+        title="Diferencia"
+
+        value={
+
+          diferencia >= 0
+
+            ? `+${formatNumber(diferencia)}`
+
+            : formatNumber(diferencia)
+
+        }
+
+        subtitle="Solicitado vs recibido"
+
+        icon={
+          <TrendingDown size={18}/>
+        }
+
+        variant="orange"
+
+      />
+
+
+
+
+
+
+      <KpiCard
+
+        title="Cumplimiento"
+
+        value={
+          formatPercent(
+            cumplimiento
+          )
+        }
+
+        subtitle="Fill Rate"
+
+        icon={
+          <Gauge size={18}/>
+        }
+
+        variant="purple"
+
+      />
+
+
+
+    </section>
+
+  );
+
 }
